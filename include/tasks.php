@@ -105,9 +105,9 @@
     }
     function getUsersByProjets($pdo, $id_projet){
         $sql = "SELECT id_user,users.nom FROM users
-                                    INNER JOIN projets_users ON users.id = projets_users.id_users
-                                    INNER JOIN projets ON projets.id = projets_users.id_projets  
-                                    WHERE id_projet = :id_projet";
+                INNER JOIN projets_users ON users.id = projets_users.id_users
+                INNER JOIN projets ON projets.id = projets_users.id_projets  
+                WHERE id_projet = :id_projet";
         $req = $pdo->prepare($sql);
         $req->execute([
             'id_projet' => $id_projet

@@ -7,7 +7,7 @@ class Bdd {
             $host = '127.0.0.1';
             $dbname = 'exercice';
             $user = 'root';
-            $password = 'password';
+            $password = 'root';
 
             $dsn = "mysql:host=$host;dbname=$dbname;charset=utf8mb4";
 
@@ -23,6 +23,8 @@ class Bdd {
                 die("Erreur de connexion BDD : " . $e->getMessage());
             }
         }
+
+        return self::$instance;
     }
 }
 
