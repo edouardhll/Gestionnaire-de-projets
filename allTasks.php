@@ -23,4 +23,38 @@
                 error_log($e->getMessage());
                 die("Erreur de connexion à la base de données.");
             }
+
+            if($_SESSION['role_id'] == 1){
+                echo'</br>Connexion admin</br>';
+                
+                $id_projet = $_GET['id_projet'];
+
+?>
+    <form method="GET" action="">
+        <label for="id_projet">Choisir un projet :</label>
+        <select name="id_projet" id="id_projet">
+            <option value="1" <?= ($id_projet === 1) ? 'selected' : '' ?>>Formulama</option>
+            <option value="2" <?= ($id_projet === 2) ? 'selected' : '' ?>>Portfolio</option>
+            <option value="3" <?= ($id_projet === 3) ? 'selected' : '' ?>>GLPI</option>
+        </select>
+        <button type="submit">Valider</button>
+    </form>
+<?php
+
+                $users = getUsersByProjets($pdo, $id_projet);
+                foreach ($users as $user){
+                echo htmlspecialchars($user['id_user']).'</br>';
+echo 'projets par utilisateurs';
+
+
+                $id_user = 4;
+                $projets = getProjetsByUsers($pdo, $id_user);
+                foreach ($projets as $projet){
+                    echo htmlspecialchars($projet['id_projet']).'</br>';
+                }
+
+                }
+
+            }
+
 ?>

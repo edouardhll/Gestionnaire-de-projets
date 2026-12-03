@@ -18,7 +18,8 @@
             $user = $req->fetch();
             if($user != false && password_verify($password, $user['password'])){
                 $_SESSION['id'] = $user['id']; 
-                $_SESSION['username'] = $user['username']; 
+                $_SESSION['username'] = $user['username'];
+                $_SESSION['role_id'] = $user['role_id'];
                 header("Location: ./allTasks.php");
                 exit(); //redirige vers allTasks pour mettre à jour direct la page
                 //connexion réussie 

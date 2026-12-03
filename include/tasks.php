@@ -94,4 +94,34 @@
             'user_id' => $user_id,
         ]);
     }
+    function getUserRole($pdo, $user_id){
+        $sql= "SELECT role_id FROM users WHERE id = :id ";
+        $req = $pdo->prepare($sql);
+        $req->execute([
+            'id' => $user_id
+        ]);
+        $role = $req->fetch();
+        return $role;
+    }
+    function getUsersByProjets($pdo, $id_projet){
+        $sql = "SELECT id_user,users.nom FROM users
+                                    INNER JOIN projets_users ON users.id = projets_users.id_users
+                                    INNER JOIN projets ON projets.id = projets_users.id_projets  
+                                    WHERE id_projet = :id_projet";
+        $req = $pdo->prepare($sql);
+        $req->execute([
+            'id_projet' => $id_projet
+        ]);
+        $users = $req->fetchAll();
+        return $users;
+    }
+    function getProjetsByUsers($pdo, $id_user){
+        $sql = "SELECT id_projet FROM projets_users WHERE id_user = :id_user";
+        $req = $pdo->prepare($sql);
+        $req->execute([
+            'id_user' => $id_user
+        ]);
+        $users = $req->fetchAll();
+        return $users;
+    }
 ?>
