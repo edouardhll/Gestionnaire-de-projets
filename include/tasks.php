@@ -1,4 +1,4 @@
-<?php
+<!-- <?php
     include("./include/bdd.php");
 
     function selectUserTasks($pdo, $id_user){
@@ -124,4 +124,4 @@
         $users = $req->fetchAll();
         return $users;
     }
-?>
+?> -->
